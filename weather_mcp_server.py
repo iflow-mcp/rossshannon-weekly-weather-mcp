@@ -345,8 +345,7 @@ def get_current_weather(location: str, api_key: Optional[str] = None, timezone_o
     else:
         return {"error": "Unable to get current weather information"}
 
-# Start server
-if __name__ == "__main__":
+def main():
     # Check if environment variable is set and print log information
     if os.environ.get("OPENWEATHER_API_KEY"):
         print("API key found in environment variables")
@@ -357,3 +356,7 @@ if __name__ == "__main__":
 
     print("Weather Forecast MCP Server running...")
     mcp.run(transport='stdio')
+
+# Start server
+if __name__ == "__main__":
+    main()
